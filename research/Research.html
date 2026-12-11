@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholera · Research and design decisions</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.48 system-ui, sans-serif; color: #21322c; background: #f1f4f1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .sheet { max-width: 850px; margin: 24px auto; padding: 35px; background: #fff; border-top: 6px solid #1a5744; }
+  .kicker { margin: 0 0 8px; color: #1a5744; font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.05; }
+  h1 { font-size: 2.5rem; margin: 0 0 10px; }
+  h2 { font-size: 1.55rem; margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  a { color: #12513d; text-underline-offset: 2px; }
+  .intro { max-width: 64ch; padding-bottom: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .card { border-top: 1px solid #ccd6ce; padding-top: 13px; }
+  figure { margin: 0 0 10px; }
+  .capture { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 9px; overflow: hidden; border: 1px solid #ccd6ce; border-radius: 4px; }
+  .capture img { display: block; max-width: 100%; height: auto; }
+  .marker { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 23px; height: 23px; border: 2px solid #fff; border-radius: 50%; background: #164e3c; color: #fff; font: 700 12px system-ui; }
+  .note { font-size: .87rem; color: #374c43; }
+  .source { font-size: .82rem; }
+  .callout { border-left: 4px solid #377a61; margin-top: 17px; padding: 12px 14px; background: #f0f6f2; }
+  .callout p:last-child { margin-bottom: 0; }
+  .decision { margin-top: 15px; }
+  .decision strong { display: block; }
+  .fine { color: #43564d; font-size: .82rem; }
+  @media (max-width: 620px) {
+    .sheet { margin: 0 0 12px; padding: 22px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    :root { font-size: 13px; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sheet { padding: 18px 0 0; margin: 0; max-width: none; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card, .callout { break-inside: avoid; }
+  }
+</style>
+<main>
+  <section class="sheet">
+    <p class="kicker">Scholera take-home · Desk research</p>
+    <h1>Finding the right material in week 14</h1>
+    <p class="intro">I compared three documented course interfaces using two tasks. A student has 20 minutes to find a reading on a phone. A professor has just published next week’s materials and needs to tell the class.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Canvas Modules</h2>
+        <figure>
+          <div class="capture">
+            <img src="images/canvas.png" alt="Canvas Modules with Collapse All and individual module toggles highlighted">
+            <span class="marker" style="left: 81%; top: 5%">A</span>
+            <span class="marker" style="left: 5%; top: 34%">B</span>
+          </div>
+          <figcaption class="note"><strong>A</strong> collapses the entire list. <strong>B</strong> opens a specific module to expose its individual items.</figcaption>
+        </figure>
+        <p>Collapse controls help when the student knows the week. If they only remember the file title, browsing this Modules layout means opening each plausible module and scanning its rows.</p>
+        <p class="source"><a href="https://community.instructure.com/en/instructure/kb/articles/661313-how-do-i-view-modules-as-a-student">Instructure student guide and screenshot</a></p>
+      </article>
+
+      <article class="card">
+        <h2>SPIT Moodle course</h2>
+        <figure>
+          <div class="capture">
+            <img src="images/spit-labs.png" alt="SPIT Moodle Lab 1 with a lab manual followed by two batch submission activities and their dates">
+            <span class="marker" style="left: 29%; top: 21%">A</span>
+            <span class="marker" style="left: 31%; top: 43%">B</span>
+          </div>
+          <figcaption class="note"><strong>A</strong> opens the lab manual. <strong>B</strong> opens a batch submission activity with its own dates and instructions.</figcaption>
+        </figure>
+        <p>The student has to know which lab to expand. Inside it, the manual sits above two batch submission cards. When the same pattern repeats across the semester, the student looking for the next manual has to scan past submission details.</p>
+        <p class="note">The homepage search finds courses. Inside the course, the General section puts announcements beside the syllabus and reading links. These views show why Scholera gives file search and announcements their own places.</p>
+        <p class="source"><a href="https://moodle.spit.ac.in/">SPIT Moodle</a> · Screenshots supplied by the student, 11 December 2026. <a href="images/spit-home.png">Homepage</a> · <a href="images/spit-general.png">General section</a> · <a href="images/spit-activity.png">Assignment instructions</a></p>
+        <p class="source"><a href="https://news.delta.ncsu.edu/2022/04/25/building-a-path-to-moodle-4-preparing-your-course-to-move-for-moodle-4/">NC State Moodle course index for comparison</a> · <a href="https://docs.moodle.org/502/en/Course_homepage">Moodle course homepage guide</a></p>
+      </article>
+    </div>
+
+    <aside class="callout">
+      <p><strong>What I borrowed.</strong> Collapsible week headings from Canvas. A student scanning 15 modules can read the week and topic without scrolling through all 120 files. The current module starts open.</p>
+    </aside>
+  </section>
+
+  <section class="sheet">
+    <p class="kicker">Scholera take-home · Design decisions</p>
+    <h1>From a title to the file</h1>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Blackboard Ultra</h2>
+        <figure>
+          <div class="capture">
+            <img src="images/blackboard.jpg" alt="Blackboard course content search showing folders, documents, tests, and discussions that match the typed title">
+            <span class="marker" style="left: 87%; top: 10%">A</span>
+            <span class="marker" style="left: 5%; top: 52%">B</span>
+          </div>
+          <figcaption class="note"><strong>A</strong> matches letters in titles. <strong>B</strong> lists results by item, with its type on the right.</figcaption>
+        </figure>
+        <p>Search lets the student jump directly to a matching item. Blackboard’s guide starts by opening the search control. A visible input saves that discovery step on the phone.</p>
+        <p class="source"><a href="https://help.anthology.com/blackboard/student/en/getting-started/navigate-inside-a-course.html#use-course-content-title-search">Blackboard student guide and screenshot</a></p>
+      </article>
+
+      <article class="card">
+        <h2>Decisions for Scholera</h2>
+        <p class="decision"><strong>Keep the file list focused on materials.</strong> Canvas and Moodle place learning activities and resources together. Blackboard can return files, tests, and discussions in the same search. A student looking for a reading has to scan past other activity types. Scholera’s Modules search shows only files, with the week beside each result.</p>
+        <p class="decision"><strong>Design the phone view around search.</strong> At 390 px, navigation and search sit above the module list. Test by searching for “recovery strategies” from the default semester course and opening the result without expanding a module. <a href="design/phone-search.png">390 px prototype screen</a></p>
+        <p class="decision"><strong>Audience before posting.</strong> A professor reviews the message and the class size, sees a posting state, then gets a confirmation. The audience is a 200-student demo roster and the post appears in the course feed. <a href="design/professor-review.png">Professor review screen</a></p>
+      </article>
+    </div>
+
+    <aside class="callout">
+      <p><strong>Extra credit · Announce with the reading attached.</strong> After publishing a module, the professor opens a composer that already includes its first reading. They review the actual file title before posting. A student opens that file from the announcement in one tap. The documented announcement workflows I reviewed use a separate composer or forum post. The idea under test is carrying the just-published reading into the composer automatically.</p>
+      <p class="source"><a href="https://community.instructure.com/en/instructure/kb/articles/660643-how-do-i-add-an-announcement-in-a-course">Canvas announcements</a> · <a href="https://docs.moodle.org/502/en/Announcements">Moodle announcements</a> · <a href="https://help.anthology.com/blackboard/administrator/en/whats-new/2024-archived-release-notes/june-2024-release-notes--3900-93-.html">Blackboard announcement posting</a></p>
+    </aside>
+    <p class="fine decision">Scope cuts include real accounts, email delivery, and scheduling. A single feed post keeps the same flow for a demo roster of 300. Real delivery and access control would be separate work.</p>
+  </section>
+</main>
+</html>
