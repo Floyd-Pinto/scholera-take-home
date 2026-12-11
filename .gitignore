@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+data/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Scholera-UIUX-Intern-Take-Home.pdf
