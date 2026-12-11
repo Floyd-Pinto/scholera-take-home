@@ -2,7 +2,7 @@
 
 A rough working redesign of two course pages for a professor and a student.
 
-**Live demo:** ADD-YOUR-VERCEL-LINK
+[**Live demo:** ](https://scholera-take-home.vercel.app/)
 
 ## What to try
 1. **Student, on a phone:** search “recovery strategies” and download the reading.
