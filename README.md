@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Scholera: Modules and Announcements
 
-## Getting Started
+A rough working redesign of two course pages for a professor and a student.
 
-First, run the development server:
+**Live demo:** ADD-YOUR-VERCEL-LINK
+
+## What to try
+1. **Student, on a phone:** search “recovery strategies” and download the reading.
+2. **Professor:** create a module, upload a file, publish it.
+3. Choose **Announce this module**, review, and post.
+4. Switch to **Student** and open Announcements.
+5. Choose **Field Research** in the course menu to see an empty course.
+
+The Student / Professor switch is for demonstration. There are no logins.
+
+## One idea
+Announcing a module opens a message with its reading already attached, so students reach the file from the announcement.
+
+## Stack
+Next.js (App Router), React, one route handler as the backend, and SQLite through libSQL (a local file in development, Turso when deployed).
+
+## Run locally
+Tested with Node.js 22.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. With no settings, data is stored in `data/scholera.sqlite` and sample data is added on first load.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
+Create a libSQL database on Turso, import this repository into Vercel, and set:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+TURSO_DATABASE_URL
+TURSO_AUTH_TOKEN
+```
 
-## Learn More
+## Where things are
+| Path | Purpose |
+|---|---|
+| `lib/db.js` | Connection, tables, sample data |
+| `app/api/course/route.js` | Read, download, create, upload, publish, announce |
+| `app/modules.jsx`, `app/news.jsx` | The two screens |
+| `app/frame.jsx`, `app/useCourse.js` | Shared header and data loading |
+| `research/` | Research notes and screenshots |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Cut on purpose
+- Logins and permissions (anyone with the link can post)
+- Email, scheduling, editing and deleting
+- Files over 4 MB
