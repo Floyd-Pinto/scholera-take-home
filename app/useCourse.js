@@ -1,7 +1,7 @@
 "use client";
+
 import { useEffect, useState } from "react";
 
-// Loads course data once, and gives screens a send() function for changes.
 export function useCourse(api) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -14,10 +14,18 @@ export function useCourse(api) {
   }, [api]);
 
   async function send(action, fields) {
+    if (action === "refresh") {
+      setData(await (await fetch(api)).json());
+      return;
+    }
+
     fields.set("action", action);
+
     const res = await fetch(api, { method: "POST", body: fields }).catch(() => null);
     const result = await res?.json().catch(() => null);
+
     if (!res?.ok) throw new Error(result?.error ?? "Could not reach the server.");
+
     setData(result);
   }
 
